@@ -275,8 +275,8 @@ DYRS is entrusted with children. The young people in its care, the families they
 
 ## BIBLIOGRAPHY
 
-  - 34 U.S.C. § 11133(a)(11), Deinstitutionalization of Status Offenders requirement, including the valid court order exception: https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title34-section11133&num=0&edition=prelim
-  - 34 U.S.C. § 11133(a)(12)-(13), separation and jail removal requirements: https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title34-section11133&num=0&edition=prelim
+  - 34 U.S.C. § 11133(a)(11), Deinstitutionalization of Status Offenders requirement, including the valid court order exception: https://www.law.cornell.edu/uscode/text/34/11133
+  - 34 U.S.C. § 11133(a)(12)-(13), separation and jail removal requirements: https://www.law.cornell.edu/uscode/text/34/11133
   - Act4JJ, Jail Removal and Sight and Sound Separation Fact Sheet: https://www.act4jj.org/sites/default/files/resource-files/Jail%20Removal%20and%20Sight%20and%20Sound%20Separation%20Fact%20Sheet_0.pdf
   - Adams, K. (2003), "The Effectiveness of Juvenile Curfews at Crime Prevention," Annals of the American Academy of Political and Social Science.
   - Carr, J. & Doleac, J.L. (2015), "Keep the Kids Inside? Juvenile Curfews and Urban Gun Violence," available at SSRN: https://ssrn.com/abstract=2486903
