@@ -133,5 +133,5 @@ Thank you for the opportunity to testify today. I am available for questions.
 
 #### Notes
 
-1. For more information, see <https://www.uls-dc.org/out-2520of-2520state-2520out-2520of-2520mind-2520revision-2520final.pdf>.
+1. For more information, see <https://web.archive.org/web/20230728051044/https://uls-dc.org/out-2520of-2520state-2520out-2520of-2520mind-2520revision-2520final.pdf>.
 2. Accessed at <https://www.youtube.com/watch?v=-Md8K6vFG2k> (7:01:18) (Council of the District of Columbia, Public Safety & Behavioral Health Services and Support for Youth, Dec. 13, 2023).
