@@ -116,9 +116,9 @@ Aristotle Theresa, public commentary on Navy Yard youth space (Facebook). [https
 
 **Federal juvenile justice law**
 
-34 U.S.C. § 11133(a)(11) (Deinstitutionalization of Status Offenders, including valid-court-order provisions). [https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title34-section11133&num=0&edition=prelim](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title34-section11133&num=0&edition=prelim)
+34 U.S.C. § 11133(a)(11) (Deinstitutionalization of Status Offenders, including valid-court-order provisions). [https://www.law.cornell.edu/uscode/text/34/11133](https://www.law.cornell.edu/uscode/text/34/11133)
 
-34 U.S.C. § 11133(a)(12)–(13) (separation and jail removal requirements). [https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title34-section11133&num=0&edition=prelim](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title34-section11133&num=0&edition=prelim)
+34 U.S.C. § 11133(a)(12)–(13) (separation and jail removal requirements). [https://www.law.cornell.edu/uscode/text/34/11133](https://www.law.cornell.edu/uscode/text/34/11133)
 
 Office of Juvenile Justice and Delinquency Prevention, "Core Requirements." [https://ojjdp.ojp.gov/about/core-requirements](https://ojjdp.ojp.gov/about/core-requirements)
 
