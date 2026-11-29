@@ -10,7 +10,7 @@ After sentencing, a young person's case is far from over. Young people committed
 
 Since 2005, Open City Advocates has made sure no young person faces that system alone. Each year we provide legal defense, holistic advocacy and mentoring to 60 to 70 young people in DC, from age 14 to 25.
 
-Our work has changed the system as well. In 2020, the DC Court of Appeals ruled in our case, [*In re N.H.M.*](https://cases.justia.com/district-of-columbia/court-of-appeals/2020-16-fs-1289.pdf), that every young person in DC's delinquency system has the right to a lawyer after sentencing. Since July 2022, after extensive collaboration with Open City Advocates, the DC Family Court has appointed a post-commitment juvenile attorney to every child committed to DYRS. It is the first model of its kind in the nation.
+Our work has changed the system as well. In 2020, in our case [*In re N.H.M.*](https://cases.justia.com/district-of-columbia/court-of-appeals/2020-16-fs-1289.pdf), the DC Court of Appeals held that a committed young person's court-appointed lawyer can be paid to represent them at DYRS hearings and meetings after sentencing. Since July 2022, after extensive collaboration with Open City Advocates, the DC Family Court has appointed specialized post-commitment juvenile attorneys for young people committed to DYRS. This model of juvenile defense is the first of its kind in the nation.
 
 This year we also testified before the DC Council and DC agencies on the issues that shape young people's lives after sentencing. That testimony is on our [Policy & Advocacy](/policy-advocacy) page.
 
