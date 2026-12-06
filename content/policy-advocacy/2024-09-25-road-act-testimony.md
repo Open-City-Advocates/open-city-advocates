@@ -6,6 +6,7 @@ by: "Whitney Louchheim, Raymond Ngu & Joshua Miller · Open City Advocates"
 doctype: "Testimony"
 tags: ["Legislation", "DYRS oversight"]
 description: "Testimony to the DC Council's Committee of the Whole supporting the Recidivism Reduction, Oversight, and Accountability for DYRS (ROAD) Act of 2024 (B25-0826), which would set timelines for individualized rehabilitation plans, limit how long committed youth wait at YSC for a placement, and require reentry planning to start when a youth enters an out-of-home placement."
+matter: "road-act-compliance"
 ---
 
 **Recidivism Reduction, Oversight, and Accountability for DYRS Act of 2024 (ROAD Act)**  

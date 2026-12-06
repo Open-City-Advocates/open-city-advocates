@@ -6,6 +6,7 @@ by: "Penelope Spain & Joshua Miller · Open City Advocates"
 doctype: "Testimony"
 tags: ["Oversight", "Right to counsel"]
 description: "Performance oversight testimony to the DC Council's Committee on the Judiciary and Public Safety on what OVSJG's Access to Justice and Justice Grants funding makes possible for youth committed to DYRS, asking the Council to sustain that investment."
+matter: "access-to-justice-funding"
 ---
 
 **Performance Oversight Hearing: Access to Justice**  

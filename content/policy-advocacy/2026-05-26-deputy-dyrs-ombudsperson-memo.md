@@ -6,6 +6,7 @@ by: "Children's Law Center & Open City Advocates"
 doctype: "Memo"
 tags: ["DYRS oversight"]
 description: "A memorandum to the DC Council recommending that the Committee's $500,000 DYRS oversight investment fund a Deputy DYRS Ombudsperson within the Office of the Ombudsperson for Children rather than a new Council-internal oversight body."
+matter: "dyrs-independent-oversight"
 ---
 
 ## **MEMORANDUM**

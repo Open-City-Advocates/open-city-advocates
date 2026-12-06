@@ -52,6 +52,12 @@ const pages = defineCollection({
       tags: z.array(z.string()).default([]),
       // Archive entries that live elsewhere link out instead of rendering a page.
       href: z.string().optional(),
+      // Docket: on an archive entry, the matter it belongs to (a file name under
+      // content/docket/, without ".md"). On a matter page, its status in a few
+      // words ("Open", "Pending vote", "Won") and the next date that matters.
+      matter: z.string().optional(),
+      status: z.string().optional(),
+      next: z.string().optional(),
       // YouTube videos shown at the top of an archive entry (id = the 11 characters
       // after "watch?v="). On the archive's _index.md, the first one is featured.
       videos: z

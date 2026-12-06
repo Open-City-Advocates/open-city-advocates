@@ -6,6 +6,7 @@ by: "Kyla Woods for Penelope Spain · Open City Advocates"
 doctype: "Testimony"
 tags: ["Legislation", "Education in custody"]
 description: "Testimony to the DC Council's Committee of the Whole supporting Bill 26-403, which would keep credits, records and enrollment moving with students whose placements change, including youth committed to DYRS."
+matter: "education-continuity"
 ---
 
 **Before the Committee of the Whole**  

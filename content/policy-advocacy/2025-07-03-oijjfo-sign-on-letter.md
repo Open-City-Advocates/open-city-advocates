@@ -6,6 +6,7 @@ by: "Youth Justice Project: Open City Advocates, Council for Court Excellence & 
 doctype: "Coalition letter"
 tags: ["Oversight", "Budget"]
 description: "A coalition sign-on letter urging the DC Council to restore FY 2026 funding for independent juvenile facilities oversight by the Office of the DC Auditor."
+matter: "dyrs-independent-oversight"
 ---
 
 July 3rd, 2025

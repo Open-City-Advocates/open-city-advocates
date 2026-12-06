@@ -6,6 +6,7 @@ by: "Penelope Spain & Joshua Miller · Open City Advocates"
 doctype: "Testimony"
 tags: ["DYRS oversight"]
 description: "Performance oversight testimony to the DC Council's Committee on Youth Affairs documenting DYRS's noncompliance with the ROAD Act's rehabilitation and reentry planning requirements and the DC Auditor's findings on New Beginnings."
+matter: "road-act-compliance"
 ---
 
 **Before the Committee on Youth Affairs** **Council of the District of Columbia**

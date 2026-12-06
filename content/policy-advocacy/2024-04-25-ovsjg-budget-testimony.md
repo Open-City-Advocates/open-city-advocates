@@ -6,6 +6,7 @@ by: "Whitney Louchheim & Ramon Bunch · Open City Advocates"
 doctype: "Testimony"
 tags: ["Budget", "Right to counsel"]
 description: "Budget oversight testimony to the DC Council's Committee on the Judiciary and Public Safety urging the Council to reverse the Mayor's proposed cuts to the Access to Justice program and recognize OVSJG's support for legal representation of youth committed to DYRS."
+matter: "access-to-justice-funding"
 ---
 
 **Budget Oversight Hearing**

@@ -13,6 +13,7 @@ videos:
   - id: "IKRhA7hq5yU"
     title: "These Are Kids: Raymond Ngu on Youth Committed to DYRS"
     caption: "Raymond Ngu's testimony at four DC Council hearings, 2024–2026, including this one."
+matter: "community-placement-rules"
 ---
 
 **Public Roundtable on DYRS's Proposed Community Placement Rules (29 DCMR Chapter 12)**  

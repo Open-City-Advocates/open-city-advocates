@@ -50,11 +50,15 @@ const kind = isSection(page)
     ? "policy-list"
     : section === "news-updates"
       ? "news-list"
-      : "narrow"
+      : section === "docket"
+        ? "docket-list"
+        : "narrow"
   : data.layout === "our-team"
     ? "our-team"
     : section === "policy-advocacy"
       ? "policy-single"
+      : section === "docket"
+        ? "docket-single"
       : section === "news-updates"
         ? "post"
         : data.role
@@ -92,6 +96,17 @@ if (kind === "policy-list") {
     years.get(year)!.push(doc);
   }
 }
+
+// Docket: each matter page, keyed by its file name, so archive rows can show
+// their matter's status and a matter page can list its filings.
+const matters = new Map(sectionPages(all, "docket").map((m) => [m.id.replace(/^docket\//, ""), m]));
+const matterOf = (doc: Page) => (doc.data.matter ? matters.get(doc.data.matter) : undefined);
+const filingsFor = (slug: string) => byDateDesc(sectionPages(all, "policy-advocacy").filter((doc) => doc.data.matter === slug));
+// The docket lists the matter with the most recent filing first.
+const lastFiled = (m: Page) => filingsFor(m.id.replace(/^docket\//, ""))[0]?.data.date?.getTime() ?? 0;
+const docketList = kind === "docket-list" ? [...matters.values()].sort((a, b) => lastFiled(b) - lastFiled(a)) : [];
+const matterFilings = kind === "docket-single" ? filingsFor(page.id.replace(/^docket\//, "")) : [];
+const filingUrl = (doc: Page) => (doc.data.href ? doc.data.href.replace(/(.)\/$/, "$1") : pageUrl(doc));
 
 // Our Team: staff and board, resolved to their bio pages.
 const staff = (data.staff ?? []).map((url) => findPage(all, url)).filter((bio): bio is Page => Boolean(bio));
@@ -267,7 +282,7 @@ const ogType = isSection(page) ? "website" : "article";
               <div class="dmeta">
                 <div class="dttl">{doc.data.title}</div>
                 {doc.data.by && <div class="dby">{doc.data.by}</div>}
-                <div class="dtags">{doc.data.videos.length > 0 && <span class="dtag watch">&#9654; Watch</span>}<span class="dtag type">{doc.data.doctype}</span>{doc.data.tags.map((tag) => <span class="dtag">{tag}</span>)}</div>
+                <div class="dtags">{doc.data.videos.length > 0 && <span class="dtag watch">&#9654; Watch</span>}<span class="dtag type">{doc.data.doctype}</span>{matterOf(doc)?.data.status && <span class="dtag status">{matterOf(doc)!.data.status}</span>}{doc.data.tags.map((tag) => <span class="dtag">{tag}</span>)}</div>
               </div>
               {doc.data.videos.length > 0 ? (
                 <div class="dthumb" aria-hidden="true"><img src={`https://i.ytimg.com/vi/${doc.data.videos[0].id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" /><span class="yt-play"></span></div>
@@ -280,6 +295,49 @@ const ogType = isSection(page) ? "website" : "article";
       ))}
     </div>
   </>
+)}
+
+{kind === "docket-list" && (
+  <article class="document docket">
+    <h1>{data.title}</h1>
+    <Content />
+    <table class="docket-table">
+      <thead><tr><th>Matter</th><th>Status</th><th>Next</th></tr></thead>
+      <tbody>
+        {docketList.map((m) => (
+          <tr>
+            <td><a href={pageUrl(m)}>{m.data.title}</a>{m.data.description && <div class="docket-desc">{m.data.description}</div>}</td>
+            <td>{m.data.status}</td>
+            <td>{m.data.next}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="back-link"><a href="/policy-advocacy">Policy &amp; Advocacy archive &rarr;</a></p>
+  </article>
+)}
+
+{kind === "docket-single" && (
+  <article class="document docket">
+    <p class="eyebrow">Docket{data.status && ` · ${data.status}`}</p>
+    <h1>{data.title}</h1>
+    {data.next && <p class="doc-by">Next: {data.next}</p>}
+    <Content />
+    {matterFilings.length > 0 && (
+      <>
+        <h2>Our filings on this matter</h2>
+        <ul class="docket-filings">
+          {matterFilings.map((doc) => (
+            <li><a href={filingUrl(doc)}>{doc.data.title}</a> <span class="docket-meta">{doc.data.doctype}{doc.data.docdate && ` · ${doc.data.docdate}`}</span></li>
+          ))}
+        </ul>
+      </>
+    )}
+    <div class="cite-note">
+      <p>Every status line cites a public source. Losses and lapses are recorded the same way as wins.</p>
+      <p class="back-link"><a href="/docket">&larr; Back to the docket</a></p>
+    </div>
+  </article>
 )}
 
 {kind === "policy-single" && (

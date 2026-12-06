@@ -6,6 +6,7 @@ by: "Joshua Miller · Open City Advocates"
 doctype: "Testimony"
 tags: ["Oversight", "Crossover youth"]
 description: "Testimony urging the DC Council to restore funding for independent juvenile facilities oversight or extend the Ombudsperson for Children's jurisdiction to all DYRS-committed youth."
+matter: "dyrs-independent-oversight"
 ---
 
 **Performance Oversight Hearing**

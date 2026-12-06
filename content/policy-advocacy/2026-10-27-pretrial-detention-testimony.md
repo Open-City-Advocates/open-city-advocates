@@ -6,6 +6,7 @@ by: "Joshua Miller · Open City Advocates"
 doctype: "Testimony"
 tags: ["Legislation", "Public safety"]
 description: "Oral and written testimony to the DC Council's Committee on the Judiciary and Public Safety asking it to strike Section 4(a) of B26-0671, which would make the expanded presumption of pretrial detention for children permanent."
+matter: "juvenile-detention-presumption"
 ---
 
 **Before the Committee on the Judiciary and Public Safety**  
