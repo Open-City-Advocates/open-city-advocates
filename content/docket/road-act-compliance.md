@@ -7,7 +7,7 @@ next: "DYRS performance oversight, early 2027"
 
 **Forum:** DC Council, Committee on Youth Affairs (oversight).
 
-**Law now:** The ROAD Act, D.C. Law 25-321, effective March 28, 2025. It requires individualized rehabilitation plans, reassessments at least every 90 days, and discharge and reentry planning that begins within 60 days of an out-of-home placement. Some sections apply only once funded.
+**Law now:** The ROAD Act, D.C. Law 25-321, effective March 28, 2025. It requires individualized rehabilitation plans, reassessments at least every 90 days, and discharge and reentry planning that begins within 60 days of an out-of-home placement. The planning duties are in force: the FY26 Budget Support Act ([D.C. Law 26-55 § 7196](https://code.dccouncil.gov/us/dc/council/laws/26-55)) narrowed the funding condition to section 2, the DC Auditor's oversight function.
 
 **Filed:**
 - [Testimony supporting the bill, September 25, 2024](/policy-advocacy/2024-09-25-road-act-testimony).
