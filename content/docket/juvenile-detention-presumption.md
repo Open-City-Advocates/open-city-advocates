@@ -18,6 +18,6 @@ next: "15 Dec 2026, final legislative meeting of the Council Period"
 - First reading passed December 1, 2026, by voice vote, 13–0.
 - Neither amendment adopted on December 1 touched section 601.
 
-**Still asked:** Let the expansion expire. Failing that, keep a sunset and require CJCC to analyze the juvenile cases again. CJCC's [September 2026 report](https://cjcc.dc.gov/sites/default/files/dc/sites/cjcc/documents/An%20Analysis%20of%20Juvenile%20Pretrial%20Detention%20Before%20and%20After%20Secure%20DC.pdf) set out to compare youth made newly eligible by the expansion with youth who would have been eligible before it, and found that "no meaningful analysis could be conducted, given the small number" of youth in each group (p. 17).
+**Still asked:** Let the expansion expire. Failing that, keep a sunset and require CJCC to analyze the juvenile cases again. CJCC's [September 2026 report](https://cjcc.dc.gov/sites/default/files/dc/sites/cjcc/documents/An%20Analysis%20of%20Juvenile%20Pretrial%20Detention%20Before%20and%20After%20Secure%20DC.pdf) set out to compare cases newly eligible after the changes with earlier cases that would have qualified had the expanded criteria already applied, and found that "no meaningful analysis could be conducted, given the small number" of youth in each group (p. 17).
 
 **Next:** December 15, 2026, the final legislative meeting of Council Period 26.

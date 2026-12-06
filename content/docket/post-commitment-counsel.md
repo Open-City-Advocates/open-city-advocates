@@ -8,7 +8,7 @@ next: "Standing matter"
 **Law now:**
 - *In re N.H.M.* (D.C. 2020) recognized that youth in DC's delinquency system have a right to counsel after sentencing and through their commitment.
 - Superior Court Administrative Order 22-09 (June 24, 2022) says that on commitment the court "shall appoint an attorney from OCA or the CJA Juvenile Post-Commitment Panel," unless the Public Defender Service represents the youth.
-- Administrative Order 25-05 (February 13, 2025) sets practice standards for post-commitment attorneys.
+- Administrative Order 25-05 (February 13, 2025) sets practice standards for post-commitment attorneys. *Staff check: the order number (a later amending order may be 25-06), and whether it lets the court keep trial counsel on instead of appointing new counsel. If it does, a youth with no new appointment may still have a lawyer.*
 
 **The gap:** In practice, judges often do not appoint, and there are not enough dedicated post-commitment attorneys for every committed youth. Our [May 6, 2026 testimony](/policy-advocacy/2026-05-06-atj-testimony) puts it plainly: "less than half of committed youth have active counsel right now."
 
