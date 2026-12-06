@@ -1,7 +1,7 @@
 ---
 title: "Keeping credits and records moving with students in DC's care (B26-0403)"
 description: "The Education Continuity for Students in the Care of D.C. Amendment Act: uniform transcript evaluation, a course catalogue, and graduation flexibility for students whose placements change."
-status: "Passed first vote"
+status: "Voted Dec 1 · reading to be confirmed"
 next: "15 Dec 2026, expected final vote"
 ---
 
@@ -17,4 +17,4 @@ next: "15 Dec 2026, expected final vote"
 - Committee of the Whole markup, December 1, 2026.
 - Council vote the same day, by voice vote, 13–0. LIMS labels that vote "Final Reading," but a permanent bill needs two readings and none earlier is recorded, so we treat it as the first vote until the Council confirms otherwise.
 
-**Next:** December 15, 2026, the final legislative meeting. A bill without a final vote lapses at the end of the Council Period.
+**Next:** December 15, 2026, the final legislative meeting of Council Period 26.

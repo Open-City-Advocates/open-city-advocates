@@ -270,7 +270,6 @@ iframe.yt { min-height: 200px; } /* YouTube's minimum player size */
 .archive-video figcaption a { color: #fff; font-weight: 700; white-space: nowrap; }
 .archive-video figcaption a:hover { color: #fff; text-decoration-thickness: 3px; }
 .dtag.watch { background: var(--brown); border-color: var(--brown); color: #fff; }
-.dtag.status { border-color: var(--brown); color: var(--brown); }
 .docket-table td:first-child { min-width: 45%; }
 .docket-desc { font-size: 14px; color: var(--grey); margin-top: 4px; }
 .docket-filings { padding-left: 1.1em; }

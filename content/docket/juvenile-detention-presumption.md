@@ -1,13 +1,13 @@
 ---
 title: "Whether the expanded juvenile presumption of pretrial detention becomes permanent"
-description: "Secure DC's expansion of the presumption that a child must be detained before trial, now set to expire December 31, 2026."
+description: "Secure DC's expansion of the rebuttable presumption that a child charged with certain offenses should be detained before trial, now set to expire December 31, 2026."
 status: "Pending final vote"
 next: "15 Dec 2026, final legislative meeting of the Council Period"
 ---
 
 **Forum:** DC Council. The bill is B26-0835, the Supporting Survivors Omnibus Amendment Act of 2026. The Judiciary and Public Safety Committee folded in the pretrial provisions of B26-0671.
 
-**Law now:** D.C. Code § 16-2310(a-1)(1)(A), as expanded by Secure DC (D.C. Law 25-175 § 18(c)(1)). The presumption covers dangerous crimes or crimes of violence committed with a knife, pistol, firearm or imitation firearm, plus unarmed murder, first-degree sexual abuse, carjacking, or assault with intent to commit any of them. The expansion expires December 31, 2026, under D.C. Law 26-52 § 8(a), [the McDuffie–Frumin amendment of July 1, 2025](https://lims.dccouncil.gov/Legislation/B26-0187).
+**Law now:** [D.C. Code § 16-2310(a-1)](https://code.dccouncil.gov/us/dc/council/code/sections/16-2310), as expanded by Secure DC (D.C. Law 25-175 § 18(c)(1)). The presumption is rebuttable. It applies when a judge finds "by a substantial probability" that the child committed a dangerous crime or crime of violence "while armed with or having readily available a knife, pistol, firearm, or imitation firearm," or unarmed murder, first-degree sexual abuse, carjacking, or assault with intent to commit any of them. Prostitution and controlled-substance felonies, burglary and arson are excluded from "dangerous crime" and "crime of violence" for this purpose. The expansion expires December 31, 2026, under D.C. Law 26-52 § 8(a), [the McDuffie–Frumin amendment of July 1, 2025](https://lims.dccouncil.gov/Legislation/B26-0187).
 
 **Proposal:** Committee Print section 601(a) of [B26-0835](https://lims.dccouncil.gov/Legislation/B26-0835) (November 23, 2026) reads: "Section 18(c)(2) is repealed." That removes the expiration date and makes the expansion permanent.
 

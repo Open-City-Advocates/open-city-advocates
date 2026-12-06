@@ -282,7 +282,7 @@ const ogType = isSection(page) ? "website" : "article";
               <div class="dmeta">
                 <div class="dttl">{doc.data.title}</div>
                 {doc.data.by && <div class="dby">{doc.data.by}</div>}
-                <div class="dtags">{doc.data.videos.length > 0 && <span class="dtag watch">&#9654; Watch</span>}<span class="dtag type">{doc.data.doctype}</span>{matterOf(doc)?.data.status && <span class="dtag status">{matterOf(doc)!.data.status}</span>}{doc.data.tags.map((tag) => <span class="dtag">{tag}</span>)}</div>
+                <div class="dtags">{doc.data.videos.length > 0 && <span class="dtag watch">&#9654; Watch</span>}<span class="dtag type">{doc.data.doctype}</span>{doc.data.tags.map((tag) => <span class="dtag">{tag}</span>)}</div>
               </div>
               {doc.data.videos.length > 0 ? (
                 <div class="dthumb" aria-hidden="true"><img src={`https://i.ytimg.com/vi/${doc.data.videos[0].id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" /><span class="yt-play"></span></div>
