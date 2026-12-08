@@ -28,7 +28,7 @@ export interface MenuItem {
 export const MENU: MenuItem[] = [
   { name: "About Us", url: "/" },
   { name: "Our Team", url: "/our-team" },
-  { name: "News", url: "/news-updates" },
+  { name: "News & Advocacy", url: "/news-updates" },
   {
     name: "Resources",
     children: [
@@ -51,7 +51,7 @@ export function activeMenuName(path: string): string | undefined {
     if (item.url === path) return item.name;
     if (item.children?.some((child) => child.url === path || path.startsWith(child.url + "/"))) return item.name;
   }
-  if (path.startsWith("/news-updates")) return "News";
+  if (path.startsWith("/news-updates")) return "News & Advocacy";
   if (path.startsWith("/join-us")) return "Join Us";
   if (path.startsWith("/policy-advocacy")) return "Resources";
   return undefined;

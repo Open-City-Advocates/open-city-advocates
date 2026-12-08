@@ -4,6 +4,9 @@ date: 2024-04-10
 author: "Joshua Miller"
 image: "images/expanding-post-disposition-research.png"
 summary: "Read our newest publication: \"A Call to Expand Post-Disposition Representation of Youth in the Juvenile Legal System,\" produced with The Gault Center!"
+newsLabel: "Research"
+newsTitle: "A call to expand post-disposition representation of youth"
+newsSummary: "Our new publication with The Gault Center makes the case for lawyers who stay with young people after sentencing."
 ---
 
 [![Read the report](/images/expanding-post-disposition-research.png)](/A-Call-to-Expand-Post-Dispo-Representation.pdf)

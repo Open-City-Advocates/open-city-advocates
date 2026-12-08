@@ -50,6 +50,18 @@ const pages = defineCollection({
       by: z.string().optional(),
       doctype: z.string().optional(),
       tags: z.array(z.string()).default([]),
+      // News & Advocacy page. On a news post or a Policy & Advocacy entry:
+      // news: true puts a policy entry in the page's "Latest" grid (news posts are always there);
+      // newsTitle / newsSummary / newsLabel replace the title, summary, and the label after the date on its card;
+      // newsImage sets the card's picture (under static/) when it has no image or video of its own;
+      // newsTile (with newsTileNote) draws a brown type card instead, for entries with no picture.
+      news: z.boolean().default(false),
+      newsTitle: z.string().optional(),
+      newsSummary: z.string().optional(),
+      newsLabel: z.string().optional(),
+      newsImage: z.string().optional(),
+      newsTile: z.string().optional(),
+      newsTileNote: z.string().optional(),
       // Archive entries that live elsewhere link out instead of rendering a page.
       href: z.string().optional(),
       // YouTube videos shown at the top of an archive entry (id = the 11 characters

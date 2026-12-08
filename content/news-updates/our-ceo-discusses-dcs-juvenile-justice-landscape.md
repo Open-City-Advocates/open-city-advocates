@@ -5,6 +5,9 @@ url: "/news-updates/zgehawtif73zd26hxshw0vbj5y71vn"
 date: 2023-11-20
 author: "Joshua Miller"
 image: "images/news-ceo-discussion.jpg"
+newsLabel: "Video"
+newsTitle: "Our CEO discusses DC’s juvenile justice landscape"
+newsSummary: "Penelope joined Jenny Gathright and Jennifer Backus to talk about our work and what young people face in DC today."
 ---
 
 Penelope joined [Jenny Gathright](https://twitter.com/jennygathright) (of [WAMU](https://wamu.org/person/jenny-gathright/) and [DCist](https://dcist.com/person/jenny-gathright/)) and [Jennifer Backus](https://impact100dc.org/team/jenny-backus/) (of [Backus Consulting](http://backusconsulting.com)) for a discussion of Open City Advocates' work and the current situation for young people encountering the criminal legal system in DC. Watch the video here!

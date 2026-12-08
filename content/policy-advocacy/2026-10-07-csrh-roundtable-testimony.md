@@ -13,6 +13,9 @@ videos:
   - id: "IKRhA7hq5yU"
     title: "These Are Kids: Raymond Ngu on Youth Committed to DYRS"
     caption: "Raymond Ngu's testimony at four DC Council hearings, 2024–2026, including this one."
+news: true
+newsTitle: "CM Parker presses DYRS: who decides when DC locks up a kid?"
+newsSummary: "Whitney Louchheim and Raymond Ngu testified on DYRS’s proposed community placement rules, and DYRS made commitments on the record."
 ---
 
 **Public Roundtable on DYRS's Proposed Community Placement Rules (29 DCMR Chapter 12)**  

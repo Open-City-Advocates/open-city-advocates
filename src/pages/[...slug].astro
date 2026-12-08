@@ -6,12 +6,13 @@ import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ManualAccess from "../components/ManualAccess.astro";
 import YouTubeVideo from "../components/YouTubeVideo.astro";
+import NewsAdvocacy from "../components/NewsAdvocacy.astro";
+import { LIBRARY_TOPIC_EXCLUDE, TYPE_GROUPS, typeGroup } from "../lib/policy";
 import {
   byDateDesc,
   findPage,
   isSection,
   isoDate,
-  numericDate,
   pageUrl,
   pages,
   postDate,
@@ -97,6 +98,14 @@ if (kind === "policy-list") {
 const staff = (data.staff ?? []).map((url) => findPage(all, url)).filter((bio): bio is Page => Boolean(bio));
 const board = (data.board ?? []).map((url) => findPage(all, url)).filter((bio): bio is Page => Boolean(bio));
 
+// Policy & Advocacy archive: the Topic filter's choices, most used first.
+const topicCounts = new Map<string, number>();
+if (kind === "policy-list") {
+  for (const doc of children) for (const tag of doc.data.tags) if (!LIBRARY_TOPIC_EXCLUDE.has(tag)) topicCounts.set(tag, (topicCounts.get(tag) ?? 0) + 1);
+}
+const topics = [...topicCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const searchText = (doc: Page) => [doc.data.title, doc.data.by, doc.data.doctype, doc.data.description, ...doc.data.tags].filter(Boolean).join(" ").toLowerCase();
+
 const title = kind === "bio" ? shortName(data.title) : data.title;
 const ogType = isSection(page) ? "website" : "article";
 ---
@@ -159,27 +168,7 @@ const ogType = isSection(page) ? "website" : "article";
   </div>
 )}
 
-{kind === "news-list" && (
-  <>
-    <h1 class="sr-only">{data.title}</h1>
-    <ul class="news-list" role="list">
-      {children.map((post) => (
-        <li class="news-item">
-          {post.data.image ? (
-            <a class="news-thumb" href={pageUrl(post)} tabindex="-1" aria-hidden="true">
-              <img src={`/${post.data.image.replace(/^\//, "")}`} alt="" loading="lazy" class:list={{ whole: post.data.imageFit === "whole" }} />
-            </a>
-          ) : <span />}
-          <div class="news-body">
-            {post.data.date && <time class="news-date" datetime={isoDate(post.data.date)}>{numericDate(post.data.date)}</time>}
-            <h2 class="news-title"><a href={pageUrl(post)}>{post.data.title}</a></h2>
-            <a class="news-more" href={pageUrl(post)}>Read More</a>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </>
-)}
+{kind === "news-list" && <NewsAdvocacy all={all} intro={page.body?.trim()} />}
 
 {kind === "narrow" && (
   <div class="narrow">
@@ -231,6 +220,7 @@ const ogType = isSection(page) ? "website" : "article";
   <>
     <section class:list={["archive-hero", { "has-video": featured }]}>
       <div class="archive-intro">
+        <p class="lib-back"><a href="/news-updates">&larr; News &amp; Advocacy</a></p>
         <h1>{data.title}</h1>
         {page.body?.trim() && <div class="lede"><Content /></div>}
         {featured && <p class="watch-note"><span class="dtag watch">&#9654; Watch</span> Entries marked Watch have video.</p>}
@@ -249,12 +239,36 @@ const ogType = isSection(page) ? "website" : "article";
       )}
     </section>
 
+    <form class="lib-filters" role="search" aria-label="Filter the library" hidden>
+      <div class="lib-row">
+        <label class="lib-label" for="lib-q">Search</label>
+        <input id="lib-q" type="search" name="q" placeholder="Try “Waxter,” “budget,” or a bill number" autocomplete="off" />
+      </div>
+      <fieldset class="lib-row">
+        <legend class="lib-label">Topic</legend>
+        <div class="lib-chips">
+          {topics.map(([topic, count]) => <button type="button" class="lib-chip" data-topic={topic} aria-pressed="false">{topic} <span>{count}</span></button>)}
+        </div>
+      </fieldset>
+      <fieldset class="lib-row">
+        <legend class="lib-label">Type</legend>
+        <div class="lib-chips">
+          <button type="button" class="lib-chip" data-type="" aria-pressed="true">All</button>
+          {TYPE_GROUPS.map((group) => <button type="button" class="lib-chip" data-type={group} aria-pressed="false">{group}</button>)}
+        </div>
+      </fieldset>
+    </form>
+    <div class="lib-status">
+      <p class="lib-count" aria-live="polite"></p>
+      <button type="button" class="lib-clear" hidden>Clear filters</button>
+    </div>
+
     <div class="archive">
       {[...years].map(([year, docs]) => (
         <section class="year-group">
           <div class="year-head">
             <span class="yr">{year}</span>
-            <span class="yc">{docs.length} item{docs.length > 1 ? "s" : ""}</span>
+            <span class="yc" data-total={docs.length}>{docs.length} item{docs.length > 1 ? "s" : ""}</span>
           </div>
           {docs.map((doc) => (
             <a
@@ -262,6 +276,9 @@ const ogType = isSection(page) ? "website" : "article";
               href={doc.data.href ? doc.data.href.replace(/(.)\/$/, "$1") : pageUrl(doc)}
               target={doc.data.href ? "_blank" : undefined}
               rel={doc.data.href ? "noopener" : undefined}
+              data-tags={doc.data.tags.join("|")}
+              data-type={typeGroup(doc.data.doctype)}
+              data-text={searchText(doc)}
             >
               <div class="ddate">{doc.data.docdate ?? (doc.data.date ? shortDate(doc.data.date) : "")}</div>
               <div class="dmeta">
@@ -278,7 +295,65 @@ const ogType = isSection(page) ? "website" : "article";
           ))}
         </section>
       ))}
+      <p class="lib-none" hidden>Nothing matches. Try another topic or a shorter search.</p>
     </div>
+
+    <script>
+      // The library's filters: a topic, a type, and a search, combined. The page works
+      // without this script (the filters stay hidden and every entry shows).
+      // ?topic=Budget (from the News & Advocacy page) starts with that topic picked.
+      const form = document.querySelector<HTMLFormElement>(".lib-filters");
+      if (form) {
+        form.hidden = false;
+        const rows = [...document.querySelectorAll<HTMLElement>(".archive .doc-row")];
+        const groups = [...document.querySelectorAll<HTMLElement>(".archive .year-group")];
+        const search = form.querySelector<HTMLInputElement>("#lib-q")!;
+        const topicChips = [...form.querySelectorAll<HTMLButtonElement>("[data-topic]")];
+        const typeChips = [...form.querySelectorAll<HTMLButtonElement>("[data-type]")];
+        const count = document.querySelector<HTMLElement>(".lib-count")!;
+        const clear = document.querySelector<HTMLButtonElement>(".lib-clear")!;
+        const none = document.querySelector<HTMLElement>(".lib-none")!;
+        let topic = new URLSearchParams(location.search).get("topic") ?? "";
+        if (!topicChips.some((chip) => chip.dataset.topic === topic)) topic = "";
+        let type = "";
+
+        const update = () => {
+          const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+          let shown = 0;
+          for (const row of rows) {
+            const ok =
+              (!topic || (row.dataset.tags ?? "").split("|").includes(topic)) &&
+              (!type || row.dataset.type === type) &&
+              words.every((word) => (row.dataset.text ?? "").includes(word));
+            row.hidden = !ok;
+            if (ok) shown++;
+          }
+          for (const group of groups) {
+            const visible = group.querySelectorAll(".doc-row:not([hidden])").length;
+            group.hidden = visible === 0;
+            const yc = group.querySelector<HTMLElement>(".yc");
+            if (yc) yc.textContent = `${visible} item${visible === 1 ? "" : "s"}`;
+          }
+          for (const chip of topicChips) chip.setAttribute("aria-pressed", String(chip.dataset.topic === topic));
+          for (const chip of typeChips) chip.setAttribute("aria-pressed", String(chip.dataset.type === type));
+          const filtered = Boolean(topic || type || words.length);
+          count.textContent = filtered ? `Showing ${shown} of ${rows.length}${topic ? ` · ${topic}` : ""}` : `All ${rows.length} items, newest first`;
+          clear.hidden = !filtered;
+          none.hidden = shown > 0;
+          const url = new URL(location.href);
+          if (topic) url.searchParams.set("topic", topic);
+          else url.searchParams.delete("topic");
+          history.replaceState(null, "", url);
+        };
+
+        for (const chip of topicChips) chip.addEventListener("click", () => { topic = topic === chip.dataset.topic ? "" : chip.dataset.topic ?? ""; update(); });
+        for (const chip of typeChips) chip.addEventListener("click", () => { type = chip.dataset.type ?? ""; update(); });
+        search.addEventListener("input", update);
+        form.addEventListener("submit", (event) => event.preventDefault());
+        clear.addEventListener("click", () => { topic = ""; type = ""; search.value = ""; update(); search.focus(); });
+        update();
+      }
+    </script>
   </>
 )}
 
