@@ -14,6 +14,11 @@
   // block; empty means previews use the same settings as production.
   "previews": {},
 
+  // Give each preview its own *.workers.dev address (linked from the pull
+  // request). This affects previews only; production stays on the custom
+  // domains because "workers_dev" above is false.
+  "preview_urls": true,
+
   // A static-assets-only Worker: there is no script, every request is served
   // from ./public, the build output.
   "assets": {
