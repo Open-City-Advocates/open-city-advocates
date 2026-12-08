@@ -293,7 +293,7 @@ iframe.yt { min-height: 200px; } /* YouTube's minimum player size */
 /* News & Advocacy (/news-updates): lead story, the featured video, a grid of
    the latest news, the band into the Policy & Advocacy library, annual reports */
 [hidden] { display: none !important; }
-.na { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+.na { padding: 0 var(--gutter); }
 .na-head { border-bottom: 1px solid var(--rule); padding: 56px 0 24px; }
 .na-head h1 { margin: 0; line-height: 1; }
 .na-intro { font-size: 19px; line-height: 1.5; max-width: 760px; margin: 14px 0 0; }
