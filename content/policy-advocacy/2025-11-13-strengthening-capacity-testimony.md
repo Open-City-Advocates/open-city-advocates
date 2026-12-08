@@ -6,6 +6,7 @@ by: "Joshua Miller · Open City Advocates"
 doctype: "Testimony"
 tags: ["Legislation", "DYRS oversight"]
 description: "Written testimony arguing that independent monitoring of juvenile justice facilities cannot be replaced by agency self-reporting, drawing on Maryland's Waxter Children's Center as a case study."
+matter: "waxter"
 ---
 
 **Joshua A. Miller, PhD**

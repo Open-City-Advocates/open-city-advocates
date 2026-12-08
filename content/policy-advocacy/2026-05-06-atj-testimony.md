@@ -6,6 +6,7 @@ by: "Penelope Spain, Joshua Miller & Kenneth Brewster · Open City Advocates"
 doctype: "Testimony"
 tags: ["Budget", "Right to counsel"]
 description: "Three testimonies for the FY27 Access to Justice budget hearing urging continued funding for the Access to Justice Initiative, Justice Grants, and victim services that support legal representation for DYRS-committed youth."
+matter: "access-to-justice-funding"
 ---
 
 ## Testimony of Penelope Spain

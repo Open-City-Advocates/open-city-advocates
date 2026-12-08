@@ -6,6 +6,7 @@ by: "Joshua Miller · Open City Advocates"
 doctype: "Advocacy story"
 tags: ["DYRS oversight"]
 description: "Advocates in DC and Maryland fought DYRS’s proposal to hold DC children at Waxter, a closed Maryland youth prison."
+matter: "waxter"
 ---
 
 <figure class="story-photo">

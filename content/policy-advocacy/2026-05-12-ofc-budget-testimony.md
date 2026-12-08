@@ -6,6 +6,7 @@ by: "Joshua Miller · Open City Advocates"
 doctype: "Testimony"
 tags: ["Budget", "Oversight"]
 description: "Testimony urging the DC Council to preserve the Office of the Ombudsperson for Children and extend its jurisdiction, access authority, and funding to cover all DYRS-committed youth."
+matter: "dyrs-independent-oversight"
 ---
 
 **May 12, 2026**

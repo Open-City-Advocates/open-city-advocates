@@ -10,6 +10,7 @@ videos:
   - id: "-shiqQ89h38"
     title: "Penelope Spain at the DC Council: Treat Kids Like Kids"
     caption: "Clips from Penelope Spain's testimony at DC Council hearings from June 2023 to May 2026, including this one."
+matter: "secure-beds"
 ---
 
 ## TESTIMONY OF OPEN CITY ADVOCATES

@@ -6,6 +6,7 @@ by: "Penelope Spain, DeAngelo Covington & Tyrone Hall · Open City Advocates"
 doctype: "Testimony"
 tags: ["Budget"]
 description: "Testimony from Open City Advocates CEO Penelope Spain and two clients, Tyrone Hall and DeAngelo Covington, to the DC Council's Committee on the Judiciary and Public Safety on the FY2026 OVSJG budget, June 12, 2025."
+matter: "access-to-justice-funding"
 ---
 
 **Office of Victim Services and Justice Grants (OVSJG) Budget Oversight Hearing**

@@ -6,6 +6,7 @@ by: "Penelope Spain · Open City Advocates"
 doctype: "Testimony"
 tags: ["Oversight", "Right to counsel"]
 description: "Performance oversight testimony to the DC Council's Judiciary and Public Safety Committee on how OVSJG and the DC Bar Foundation's Access to Justice program fund Open City Advocates' legal representation and holistic support for youth committed to DYRS, urging continued support for both."
+matter: "access-to-justice-funding"
 ---
 
 **OVSJG Performance Oversight Hearing**  

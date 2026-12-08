@@ -6,6 +6,7 @@ by: "Penelope Spain · Open City Advocates"
 doctype: "Testimony"
 tags: ["Legislation", "Education in custody"]
 description: "Testimony to the DC Council's Committee of the Whole and Committee on Education supporting B23-0921, which would streamline school records, create transition teams, and require partial credit for youth moving between placements."
+matter: "education-continuity"
 ---
 
 **Public Hearing on B23-0921, the Education and Credit Continuity Amendment Act of 2020**  

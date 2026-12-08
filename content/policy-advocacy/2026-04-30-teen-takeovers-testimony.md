@@ -6,6 +6,7 @@ by: "Joshua Miller · Open City Advocates"
 doctype: "Testimony"
 tags: ["Legislation", "Public safety"]
 description: "Written testimony to the DC Council's Committee on Youth Affairs opposing B26-0461's permanent youth curfew zones, setting out the evidence on curfews and the federal limits on detaining curfew-only youth, and urging investment in free late-evening youth space."
+matter: "youth-curfew"
 ---
 
 **Before the Committee on Youth Affairs**  

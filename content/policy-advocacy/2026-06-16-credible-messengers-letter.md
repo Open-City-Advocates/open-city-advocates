@@ -6,6 +6,7 @@ by: "Youth Justice Project, including Open City Advocates"
 doctype: "Coalition letter"
 tags: ["Budget", "Credible Messengers"]
 description: "A letter urging the DC Council to close the remaining funding gap and fully restore the Credible Messenger Program for youth committed to DYRS."
+matter: "credible-messengers"
 ---
 
 June 16, 2026

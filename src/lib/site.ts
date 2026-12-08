@@ -54,6 +54,7 @@ export function activeMenuName(path: string): string | undefined {
   if (path.startsWith("/news-updates")) return "News";
   if (path.startsWith("/join-us")) return "Join Us";
   if (path.startsWith("/policy-advocacy")) return "Resources";
+  if (path.startsWith("/docket")) return "Resources";
   return undefined;
 }
 
