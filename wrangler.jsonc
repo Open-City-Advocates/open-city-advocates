@@ -9,6 +9,11 @@
   // preview address back.
   "workers_dev": false,
 
+  // Pull requests and branches get a Cloudflare preview (Workers Builds runs
+  // `npx wrangler preview` for them). The command refuses to run without this
+  // block; empty means previews use the same settings as production.
+  "previews": {},
+
   // A static-assets-only Worker: there is no script, every request is served
   // from ./public, the build output.
   "assets": {
