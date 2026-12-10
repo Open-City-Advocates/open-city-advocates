@@ -8,7 +8,7 @@ vision: "Open City Advocates envisions a legal system that is equitable, fair, a
 
 Open City Advocates provides mentoring and legal representation to children and youth in the juvenile justice system after sentencing. We support our clients as they reintegrate into their families and communities after incarceration as we fight for a fair and compassionate justice system.
 
-In the last year, we provided holistic, mentoring-enhanced legal representation to 30 youth committed to DYRS and reentry support to 53 clients whose DYRS commitment has ended. Since 2022, the number of committed young people we represent has more than tripled. Although Open City Advocates' services are available to all youth committed to the [DC Department of Youth Rehabilitation Services](https://dyrs.dc.gov/) (DYRS) regardless of race, gender, age, disability, or any other factor, 100% of the youth we serve are youth of color. This reflects a glaring disparity: 99% of young people committed to DYRS are Black, while only 52% of DC’s children are Black.
+In the last year, we provided holistic, mentoring-enhanced legal representation to 30 youth, ages 14 to 21, committed to the [DC Department of Youth Rehabilitation Services](https://dyrs.dc.gov/) (DYRS) and reentry support to 53 clients whose DYRS commitment has ended. Since 2022, the number of committed young people we represent has more than tripled. Although Open City Advocates' services are available to all youth committed to DYRS regardless of race, gender, age, disability, or any other factor, 100% of the youth we serve are youth of color. This reflects a glaring disparity: 99% of young people committed to DYRS are Black, while only 52% of DC’s children are Black.
 
 ## Our History
 
