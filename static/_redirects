@@ -30,3 +30,13 @@
 # The "Resources" menu folder; Squarespace sent it to its first item.
 /resources  /a-call-to-expand-post-disposition-representation-of-youth-in-the-juvenile-legal-system  301
 /resources/  /a-call-to-expand-post-disposition-representation-of-youth-in-the-juvenile-legal-system  301
+
+# Squarespace gave these two news posts template addresses; they now have readable ones.
+/news-updates/2016/fusce-rhoncus-vulputate-ex-eget-lacinia-orci-mr5lb  /news-updates/in-the-news  301
+/news-updates/2016/fusce-rhoncus-vulputate-ex-eget-lacinia-orci-mr5lb/  /news-updates/in-the-news  301
+/news-updates/zgehawtif73zd26hxshw0vbj5y71vn  /news-updates/our-ceo-discusses-dcs-juvenile-justice-landscape  301
+/news-updates/zgehawtif73zd26hxshw0vbj5y71vn/  /news-updates/our-ceo-discusses-dcs-juvenile-justice-landscape  301
+
+# Mission & Values, retired December 2026: the homepage carries the same mission.
+/missions-and-values  /  301
+/missions-and-values/  /  301

@@ -1,0 +1,170 @@
+---
+// The News & Advocacy page (/news-updates): the newest news post as the lead,
+// the featured video from the Policy & Advocacy archive, a grid of the latest
+// news (news posts plus archive entries marked `news: true`), a band leading
+// into the Policy & Advocacy library, and the annual reports.
+import YouTubeVideo from "./YouTubeVideo.astro";
+import { byDateDesc, findPage, isoDate, pageUrl, sectionPages, shortDate, type Page } from "../lib/site";
+import { LIBRARY_TOPIC_EXCLUDE } from "../lib/policy";
+
+interface Props {
+  all: Page[];
+  intro?: string;
+}
+const { all, intro } = Astro.props;
+
+const LIBRARY = "/policy-advocacy";
+const isAnnualReport = (page: Page) => /\bannual report$/i.test(page.data.title);
+const img = (path: string) => `/${path.replace(/^\//, "")}`;
+const longDate = (date: Date) =>
+  date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+const news = byDateDesc(sectionPages(all, "news-updates"));
+const policy = byDateDesc(sectionPages(all, "policy-advocacy"));
+const libraryIndex = findPage(all, LIBRARY);
+
+const lead = news[0];
+// /news-updates#annual-report jumps to the lead story when it is an annual report.
+const leadId = lead && isAnnualReport(lead) ? "annual-report" : "lead-story";
+const reports = news.filter(isAnnualReport);
+const latest = byDateDesc([...news.filter((post) => post !== lead && !isAnnualReport(post)), ...policy.filter((doc) => doc.data.news)]);
+const cards = latest.slice(0, 6);
+const earlier = latest.slice(6);
+
+// The featured video is the first one on the Policy & Advocacy archive's _index.md,
+// and "Read the testimony" goes to the entry that carries the same video.
+const featured = libraryIndex?.data.videos[0];
+const featuredDoc = featured ? policy.find((doc) => !doc.data.href && doc.data.videos.some((video) => video.id === featured.id)) : undefined;
+const caption = featured?.caption ?? featuredDoc?.data.videos.find((video) => video.id === featured?.id)?.caption;
+
+// The library band: topic counts (the same topics the library filters by) and the newest entries not already on this page.
+const counts = new Map<string, number>();
+for (const doc of policy) for (const tag of doc.data.tags) if (!LIBRARY_TOPIC_EXCLUDE.has(tag)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const topics = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6);
+const newInLibrary = policy.filter((doc) => !doc.data.news).slice(0, 3);
+const libraryCount = policy.filter((doc) => doc.data.doctype).length;
+
+const href = (page: Page) => (page.data.href ? page.data.href.replace(/(.)\/$/, "$1") : pageUrl(page));
+const external = (page: Page) => Boolean(page.data.href);
+const label = (page: Page) => page.data.newsLabel ?? page.data.doctype ?? "News";
+const cardDate = (page: Page) => (page.data.date ? `${shortDate(page.data.date)} · ${label(page)}` : label(page));
+---
+<div class="na">
+  <header class="na-head">
+    <h1>News &amp; Advocacy</h1>
+    {intro && <p class="na-intro">{intro}</p>}
+    {lead && isAnnualReport(lead) && <p class="na-jump"><a href={`#${leadId}`}>Read our {lead.data.title.replace(/^Our\s+/i, "")} &darr;</a></p>}
+  </header>
+
+</div>
+
+{featured && (
+  <section class="na-video" aria-label="Video">
+    <div class="na-video-text">
+      <p class="na-eyebrow">Watch</p>
+      <h2>{featured.title}</h2>
+      {caption && <p>{caption}</p>}
+      <p class="na-links">
+        {featuredDoc && <a href={pageUrl(featuredDoc)}>Read the testimony &rarr;</a>}
+        <a href={`https://www.youtube.com/watch?v=${featured.id}`} aria-label={`Watch on YouTube: ${featured.title}`}>Watch on YouTube</a>
+      </p>
+    </div>
+    <div class="na-video-player"><YouTubeVideo id={featured.id} title={featured.title} /></div>
+  </section>
+)}
+
+<div class="na">
+  {lead && (
+    <section class="na-lead" id={leadId}>
+      {lead.data.image && (
+        <a class="na-lead-img" href={pageUrl(lead)} tabindex="-1" aria-hidden="true"><img src={img(lead.data.image)} alt="" width="556" height="720" /></a>
+      )}
+      <div>
+        {lead.data.date && <p class="na-date"><time datetime={isoDate(lead.data.date)}>{longDate(lead.data.date)}</time> · {label(lead)}</p>}
+        <h2 class="na-lead-title"><a href={pageUrl(lead)}>{lead.data.newsTitle ?? lead.data.title}</a></h2>
+        {(lead.data.newsSummary ?? lead.data.summary) && <p class="na-lead-text">{lead.data.newsSummary ?? lead.data.summary}</p>}
+        <a class="btn-solid" href={pageUrl(lead)}>{isAnnualReport(lead) ? "Read the report" : "Read more"}</a>
+      </div>
+    </section>
+  )}
+  <section class="na-latest" aria-labelledby="na-latest-h">
+    <h2 id="na-latest-h" class="na-h2">Latest</h2>
+    <ul class="na-grid" role="list">
+      {cards.map((page) => {
+        const video = page.data.videos[0];
+        const picture = page.data.image ?? page.data.newsImage;
+        return (
+          <li class="na-card">
+            <a class="na-card-pic" href={href(page)} tabindex="-1" aria-hidden="true" target={external(page) ? "_blank" : undefined} rel={external(page) ? "noopener" : undefined}>
+              {page.data.newsTile ? (
+                <span class="na-tile">
+                  <span class="na-tile-kind">{page.data.doctype ?? label(page)}</span>
+                  <span class="na-tile-big">{page.data.newsTile}</span>
+                  {page.data.newsTileNote && <span class="na-tile-note">{page.data.newsTileNote}</span>}
+                </span>
+              ) : video ? (
+                <span class="na-card-video"><img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" /><span class="yt-play"></span><span class="na-flag">Video</span></span>
+              ) : picture ? (
+                <img src={img(picture)} alt="" loading="lazy" class:list={{ whole: page.data.imageFit === "whole" }} />
+              ) : (
+                <span class="na-tile"><span class="na-tile-kind">{label(page)}</span></span>
+              )}
+            </a>
+            {page.data.date && <p class="na-date"><time datetime={isoDate(page.data.date)}>{cardDate(page)}</time></p>}
+            <h3 class="na-card-title"><a href={href(page)} target={external(page) ? "_blank" : undefined} rel={external(page) ? "noopener" : undefined}>{page.data.newsTitle ?? page.data.title}</a></h3>
+            {(page.data.newsSummary ?? page.data.summary ?? page.data.description) && <p class="na-card-text">{page.data.newsSummary ?? page.data.summary ?? page.data.description}</p>}
+          </li>
+        );
+      })}
+    </ul>
+    {earlier.length > 0 && (
+      <div class="na-earlier">
+        <h3 class="na-h3">Earlier news</h3>
+        <ul role="list">
+          {earlier.map((page) => (
+            <li><a href={href(page)}>{page.data.newsTitle ?? page.data.title}</a>{page.data.date && <span> · {shortDate(page.data.date)}</span>}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+</div>
+
+<section class="na-library" aria-labelledby="na-library-h">
+  <div class="na-library-main">
+    <p class="na-eyebrow">Policy &amp; advocacy library</p>
+    <h2 id="na-library-h">Everything we’ve put on the record since 2019</h2>
+    <p>{libraryCount} testimonies, letters, comments, and reports to the DC Council and District agencies, searchable by topic. Free to quote and share with attribution.</p>
+    <ul class="na-topics" role="list">
+      {topics.map(([topic, count]) => <li><a href={`${LIBRARY}?topic=${encodeURIComponent(topic)}`}>{topic} · {count}</a></li>)}
+    </ul>
+    <a class="na-btn-light" href={LIBRARY}>Browse the library &rarr;</a>
+  </div>
+  <div class="na-library-new">
+    <p class="na-eyebrow">New in the library</p>
+    <ul role="list">
+      {newInLibrary.map((doc) => (
+        <li><a href={href(doc)} target={external(doc) ? "_blank" : undefined} rel={external(doc) ? "noopener" : undefined}>
+          <span class="na-new-date">{doc.data.docdate ?? (doc.data.date ? shortDate(doc.data.date) : "")}{doc.data.doctype && ` · ${doc.data.doctype}`}</span>
+          <span class="na-new-title">{doc.data.title}</span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+{reports.length > 0 && (
+  <div class="na">
+    <section class="na-reports" aria-labelledby="na-reports-h">
+      <h2 id="na-reports-h" class="na-h2">Annual reports</h2>
+      <ul class="na-report-grid" role="list">
+        {reports.map((report) => (
+          <li><a href={pageUrl(report)}>
+            {report.data.image && <img src={img(report.data.image)} alt="" loading="lazy" width="556" height="720" />}
+            <span>{report.data.title.replace(/^Our\s+/i, "")}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+)}

@@ -6,6 +6,9 @@ image: "images/news-roots-of-ocas-work.jpg"
 # Wide image with words across it; fit it whole so none are cut off.
 imageFit: "whole"
 summary: "Our CEO and co-Founder, Penelope Spain, recently appeared on the Public Defenseless podcast with Hunter Parnell. They had a broad-ranging discussion about the founding of Open City Advocates, the state of poverty law instruction in contemporary law schools, and the disparity between those who are assigned public defenders from DC's Public Defender Service and those who are represented by other attorneys."
+newsLabel: "Podcast"
+newsTitle: "The roots of Open City Advocates’ work"
+newsSummary: "Penelope Spain talks with Hunter Parnell on the Public Defenseless podcast about how Open City Advocates began."
 ---
 
 Our CEO and co-Founder, Penelope Spain, recently appeared on the [Public Defenseless podcast](https://www.publicdefenseless.com/episodes/4l8cpb3n9r56tkz-364fg-b9cd4-dzcr9-7mcag-2fa4m-m8e7r-yrngw-hnmw8-rfjsd-wrswf-bdpw8-85gy8-822rt-j9je6-z87m5-sb7zy-dnhnt-saw8g-7464e-tsjw5-gx436-8aw9w-5egsw-kf368-gd9zx-6yjcz-l743p-zz82c-xfj4z) with [Hunter Parnell](https://www.publicdefenseless.com). They had a broad-ranging discussion about the founding of Open City Advocates, the state of poverty law instruction in contemporary law schools, and the disparity between those who are assigned public defenders from DC's Public Defender Service and those who are represented by other attorneys. It was a lively discussion, and Penelope sounded the call against complacency:
