@@ -4,7 +4,7 @@ import { CONTACT, DONATE_URL, SUBSCRIBE_URL } from "../lib/site";
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-col">
-      <p class="footer-note">Open City Advocates is a 501(c)(3) organization.</p>
+      <p class="footer-note">Open City Advocates is a 501(c)(3) organization. EIN 20-2325866.</p>
       <p class="footer-address">1328 Florida Avenue Northwest, Second Floor<br />Washington, DC 20009</p>
       <p class="footer-contact"><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> | <a href={`tel:${CONTACT.phone.replaceAll("-", "")}`}>{CONTACT.phone}</a></p>
       <ul class="footer-social" aria-label="Social media">
@@ -21,6 +21,7 @@ import { CONTACT, DONATE_URL, SUBSCRIBE_URL } from "../lib/site";
     </div>
     <nav class="footer-col" aria-label="Footer">
       <ul class="footer-links">
+        <li><a href="/">About Us</a></li>
         <li><a href="/our-team">Our Team</a></li>
         <li><a href="/news-updates">News &amp; Advocacy</a></li>
         <li><a href={SUBSCRIBE_URL} target="_blank" rel="noopener">Subscribe for Email Updates</a></li>

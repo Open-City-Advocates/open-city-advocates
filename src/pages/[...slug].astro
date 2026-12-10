@@ -66,9 +66,7 @@ const kind = isSection(page)
               ? "report"
               : path === GUIDE
                 ? "guide"
-                : path === "/missions-and-values"
-                  ? "aside"
-                  : "plain";
+                : "plain";
 
 // Section lists: newest first.
 const children = isSection(page) ? byDateDesc(sectionPages(all, section)) : [];
@@ -179,13 +177,6 @@ const ogType = isSection(page) ? "website" : "article";
 
 {kind === "posting" && (
   <div class="narrow posting">
-    <h1 class="sr-only">{data.title}</h1>
-    <Content />
-  </div>
-)}
-
-{kind === "aside" && (
-  <div class="aside-page auto">
     <h1 class="sr-only">{data.title}</h1>
     <Content />
   </div>

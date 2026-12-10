@@ -126,8 +126,6 @@ iframe { max-width: 100%; }
 .aside-page { display: grid; grid-template-columns: 22.9% 1fr; column-gap: 2.8%; align-items: start; padding: 85px var(--gutter) 64px; }
 .aside-page > h1 { margin: 0; }
 .aside-body > :first-child { margin-top: 0; }
-.aside-page.auto > h2 { font-size: var(--h1); line-height: 1.187; margin: 0 0 90px; }
-.aside-page.auto > p { margin: 0 0 90px; }
 
 /* Centered 910px column (Join Us, postings) */
 .narrow { max-width: 910px; margin: 0 auto; padding: 42px var(--gutter) 64px; }
@@ -440,7 +438,6 @@ iframe.yt { min-height: 200px; } /* YouTube's minimum player size */
   .yt-play::after { left: 25px; top: 18px; border-width: 14px 0 14px 22px; }
   .doc-video { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
   .document table { display: block; overflow-x: auto; }
-  .aside-page.auto > h2, .aside-page.auto > p { margin-bottom: 32px; }
   .narrow > ul { padding: 32px 0; }
   .post-nav { flex-direction: column; }
   .post-nav .next { margin-left: 0; }

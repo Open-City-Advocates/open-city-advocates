@@ -1,7 +1,5 @@
 ---
 title: "Our CEO Discusses DC's Juvenile Justice Landscape with Jenny Gathright and Jennifer Backus"
-# Published at the address the Squarespace site gave this post, so saved links keep working.
-url: "/news-updates/zgehawtif73zd26hxshw0vbj5y71vn"
 date: 2023-11-20
 author: "Joshua Miller"
 image: "images/news-ceo-discussion.jpg"
