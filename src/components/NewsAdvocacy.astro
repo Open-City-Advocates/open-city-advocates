@@ -24,6 +24,8 @@ const policy = byDateDesc(sectionPages(all, "policy-advocacy"));
 const libraryIndex = findPage(all, LIBRARY);
 
 const lead = news[0];
+// /news-updates#annual-report jumps to the lead story when it is an annual report.
+const leadId = lead && isAnnualReport(lead) ? "annual-report" : "lead-story";
 const reports = news.filter(isAnnualReport);
 const latest = byDateDesc([...news.filter((post) => post !== lead && !isAnnualReport(post)), ...policy.filter((doc) => doc.data.news)]);
 const cards = latest.slice(0, 6);
@@ -51,21 +53,9 @@ const cardDate = (page: Page) => (page.data.date ? `${shortDate(page.data.date)}
   <header class="na-head">
     <h1>News &amp; Advocacy</h1>
     {intro && <p class="na-intro">{intro}</p>}
+    {lead && isAnnualReport(lead) && <p class="na-jump"><a href={`#${leadId}`}>Read our {lead.data.title.replace(/^Our\s+/i, "")} &darr;</a></p>}
   </header>
 
-  {lead && (
-    <section class="na-lead">
-      {lead.data.image && (
-        <a class="na-lead-img" href={pageUrl(lead)} tabindex="-1" aria-hidden="true"><img src={img(lead.data.image)} alt="" width="556" height="720" /></a>
-      )}
-      <div>
-        {lead.data.date && <p class="na-date"><time datetime={isoDate(lead.data.date)}>{longDate(lead.data.date)}</time> · {label(lead)}</p>}
-        <h2 class="na-lead-title"><a href={pageUrl(lead)}>{lead.data.newsTitle ?? lead.data.title}</a></h2>
-        {(lead.data.newsSummary ?? lead.data.summary) && <p class="na-lead-text">{lead.data.newsSummary ?? lead.data.summary}</p>}
-        <a class="btn-solid" href={pageUrl(lead)}>{isAnnualReport(lead) ? "Read the report" : "Read more"}</a>
-      </div>
-    </section>
-  )}
 </div>
 
 {featured && (
@@ -84,6 +74,19 @@ const cardDate = (page: Page) => (page.data.date ? `${shortDate(page.data.date)}
 )}
 
 <div class="na">
+  {lead && (
+    <section class="na-lead" id={leadId}>
+      {lead.data.image && (
+        <a class="na-lead-img" href={pageUrl(lead)} tabindex="-1" aria-hidden="true"><img src={img(lead.data.image)} alt="" width="556" height="720" /></a>
+      )}
+      <div>
+        {lead.data.date && <p class="na-date"><time datetime={isoDate(lead.data.date)}>{longDate(lead.data.date)}</time> · {label(lead)}</p>}
+        <h2 class="na-lead-title"><a href={pageUrl(lead)}>{lead.data.newsTitle ?? lead.data.title}</a></h2>
+        {(lead.data.newsSummary ?? lead.data.summary) && <p class="na-lead-text">{lead.data.newsSummary ?? lead.data.summary}</p>}
+        <a class="btn-solid" href={pageUrl(lead)}>{isAnnualReport(lead) ? "Read the report" : "Read more"}</a>
+      </div>
+    </section>
+  )}
   <section class="na-latest" aria-labelledby="na-latest-h">
     <h2 id="na-latest-h" class="na-h2">Latest</h2>
     <ul class="na-grid" role="list">
