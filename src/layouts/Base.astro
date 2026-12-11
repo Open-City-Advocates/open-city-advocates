@@ -2,6 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE_DESCRIPTION, SITE_TITLE, permalink } from "../lib/site";
+import { shareCardImage } from "../lib/share";
 
 interface Props {
   // Page title; omit on the homepage.
@@ -13,13 +14,18 @@ interface Props {
   ogType?: "article" | "website";
   // Keep the page out of search results (the 404 page).
   noindex?: boolean;
+  // Picture shown when the page's link is shared (under static/, 1200 × 630); defaults to the logo card.
+  shareImage?: string;
 }
 
-const { title, description, path, ogType = "website", noindex = false } = Astro.props;
+const { title, description, path, ogType = "website", noindex = false, shareImage } = Astro.props;
 const fullTitle = title ? `${title} — ${SITE_TITLE}` : SITE_TITLE;
 const desc = description || SITE_DESCRIPTION;
 const canonical = permalink(path);
-const ogImage = permalink("/images/og-image.jpg");
+const picture = shareImage ?? shareCardImage("home");
+// Our own pictures are all 1200 × 630; a YouTube thumbnail is 1280 × 720.
+const external = /^https?:/.test(picture);
+const ogImage = external ? picture : permalink(`/${picture.replace(/^\//, "")}`);
 ---
 <!doctype html>
 <html lang="en">
@@ -37,8 +43,8 @@ const ogImage = permalink("/images/og-image.jpg");
   <meta property="og:type" content={ogType} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="675" />
+  <meta property="og:image:width" content={external ? "1280" : "1200"} />
+  <meta property="og:image:height" content={external ? "720" : "630"} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={desc} />
