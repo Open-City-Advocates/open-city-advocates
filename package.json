@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-route-inventory.mjs",
+    "build": "astro build && node scripts/check-route-inventory.mjs && node scripts/check-share-images.mjs",
     "check:routes": "node scripts/check-route-inventory.mjs",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy"
