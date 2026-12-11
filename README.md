@@ -79,6 +79,19 @@ misspelled field fails the build instead of being silently ignored.
   `src/lib/site.ts`, where attorneys apply and sign in. Staff bios link to the
   person's own `email`.
 
+## Share pictures
+
+When someone shares a link to the site, apps show a picture chosen for that
+page. A page with its own picture (`image`, `newsImage`, a bio `photo`, or
+`videos`) shares it: wide ones cropped to 1200 × 630, tall or square ones
+(report covers, headshots) set beside the logo. Every other page shares a
+logo card named for its part of the site (`src/lib/share.ts`). `shareImage`
+in a page's front matter overrides both.
+
+After adding a page or changing a page's picture, run
+`python3 scripts/make-share-cards.py` (needs `pip install pillow fonttools brotli`)
+and commit what it writes. `npm run build` warns when this is out of date.
+
 ## Redirects and the route check
 
 `static/_redirects` holds permanent redirects for Squarespace addresses the
