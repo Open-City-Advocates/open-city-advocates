@@ -107,7 +107,7 @@ const searchText = (doc: Page) => [doc.data.title, doc.data.by, doc.data.doctype
 const title = kind === "bio" ? shortName(data.title) : data.title;
 const ogType = isSection(page) ? "website" : "article";
 ---
-<Base title={title} description={data.description} path={path} ogType={ogType}>
+<Base title={title} description={data.description} path={path} ogType={ogType} shareImage={data.shareImage}>
 {kind === "post" && (
   <>
     <article class="post">

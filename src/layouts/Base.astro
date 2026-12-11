@@ -13,13 +13,16 @@ interface Props {
   ogType?: "article" | "website";
   // Keep the page out of search results (the 404 page).
   noindex?: boolean;
+  // Social share picture (under static/), 1200 × 630; defaults to the bridge photo.
+  shareImage?: string;
 }
 
-const { title, description, path, ogType = "website", noindex = false } = Astro.props;
+const { title, description, path, ogType = "website", noindex = false, shareImage } = Astro.props;
 const fullTitle = title ? `${title} — ${SITE_TITLE}` : SITE_TITLE;
 const desc = description || SITE_DESCRIPTION;
 const canonical = permalink(path);
-const ogImage = permalink("/images/og-image.jpg");
+const ogImage = permalink(shareImage ? `/${shareImage.replace(/^\//, "")}` : "/images/og-image.jpg");
+const ogSize = shareImage ? { width: "1200", height: "630" } : { width: "1200", height: "675" };
 ---
 <!doctype html>
 <html lang="en">
@@ -37,8 +40,9 @@ const ogImage = permalink("/images/og-image.jpg");
   <meta property="og:type" content={ogType} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="675" />
+  <meta property="og:image:width" content={ogSize.width} />
+  <meta property="og:image:height" content={ogSize.height} />
+  <meta property="og:image:alt" content={shareImage ? `${SITE_TITLE} logo` : "A DC bridge lit up at dusk"} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={desc} />

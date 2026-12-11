@@ -29,6 +29,8 @@ const pages = defineCollection({
       // The list cuts the thumbnail to a report-cover shape; "whole" fits all of it inside that shape instead.
       imageFit: z.enum(["whole"]).optional(),
       summary: z.string().optional(),
+      // The picture shown when the page's link is shared (under static/, 1200 × 630). Defaults to the bridge photo.
+      shareImage: z.string().optional(),
       // Team bios: the line shown above the name, and the headshot (under static/).
       role: z.string().optional(),
       photo: z.string().optional(),
