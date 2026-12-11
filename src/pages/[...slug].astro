@@ -4,6 +4,7 @@
 // the centered Join Us pages, Mission & Values, and the Policy & Advocacy archive.
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
+import { pagePicture, shareCardFor, shareCardImage } from "../lib/share";
 import ManualAccess from "../components/ManualAccess.astro";
 import YouTubeVideo from "../components/YouTubeVideo.astro";
 import NewsAdvocacy from "../components/NewsAdvocacy.astro";
@@ -106,8 +107,9 @@ const searchText = (doc: Page) => [doc.data.title, doc.data.by, doc.data.doctype
 
 const title = kind === "bio" ? shortName(data.title) : data.title;
 const ogType = isSection(page) ? "website" : "article";
+const shareImage = data.shareImage ?? (isSection(page) ? undefined : pagePicture(page.id)) ?? shareCardImage(path === APPLY ? "post-disposition-defense" : shareCardFor(kind, section));
 ---
-<Base title={title} description={data.description} path={path} ogType={ogType} shareImage={data.shareImage}>
+<Base title={title} description={data.description} path={path} ogType={ogType} shareImage={shareImage}>
 {kind === "post" && (
   <>
     <article class="post">
