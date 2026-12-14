@@ -141,6 +141,8 @@ iframe { max-width: 100%; }
 .posting ul { list-style: disc; padding: 0 0 0 40px; margin: 17px 0; text-align: left; }
 .posting ul li { margin: 8.5px 0; }
 .posting ul li a { display: inline; font: inherit; color: var(--orange); text-decoration: underline; padding: 0; }
+.posting .posting-eyebrow { font-family: var(--serif); font-size: var(--h3); font-weight: 700; color: var(--orange); text-align: center; margin: 0 0 8px; }
+.posting .posting-eyebrow + h2 { margin-top: 0; }
 .posting .posting-back { text-align: center; margin-top: 51px; }
 .posting .posting-back a { color: var(--orange); }
 
