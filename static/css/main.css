@@ -141,6 +141,8 @@ iframe { max-width: 100%; }
 .posting ul { list-style: disc; padding: 0 0 0 40px; margin: 17px 0; text-align: left; }
 .posting ul li { margin: 8.5px 0; }
 .posting ul li a { display: inline; font: inherit; color: var(--orange); text-decoration: underline; padding: 0; }
+.posting .posting-back { text-align: center; margin-top: 51px; }
+.posting .posting-back a { color: var(--orange); }
 
 /* The report page: heading, then the cover beside the text */
 .report { padding: 85px var(--gutter) 64px; }
@@ -162,6 +164,9 @@ iframe { max-width: 100%; }
 .team-list { list-style: none; margin: 0; padding: 0; }
 .team-list li { margin: 0 0 17px; }
 .team-list a { color: var(--orange); }
+.team-note { margin: 0; }
+.team-note a { color: var(--orange); }
+.team h2[id] { scroll-margin-top: 24px; }
 
 /* Bio pages */
 .bio { display: grid; grid-template-columns: 8.6% 48.6% 1fr; column-gap: 2.8%; align-items: start; padding: 85px var(--gutter) 64px; }

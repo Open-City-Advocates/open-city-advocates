@@ -12,13 +12,18 @@
 /romon-bunch  /our-team  301
 /romon-bunch/  /our-team  301
 
+# Join Us, retired December 2026: open positions are now a section of Our Team,
+# and each posting has its own page under /join-us/.
+/join-us  /our-team#join-us  301
+/join-us/  /our-team#join-us  301
+
 # Staff Attorney posting that closed June 21, 2024.
-/join-our-team-1  /join-us  301
-/join-our-team-1/  /join-us  301
+/join-our-team-1  /our-team#join-us  301
+/join-our-team-1/  /our-team#join-us  301
 
 # Legal Intern (Spring 2027) posting, taken down November 2026.
-/join-us/legal-intern  /join-us  301
-/join-us/legal-intern/  /join-us  301
+/join-us/legal-intern  /our-team#join-us  301
+/join-us/legal-intern/  /our-team#join-us  301
 
 # Empty page on the live site; the archive is the useful destination.
 /policy-advocacy/record-sealing  /policy-advocacy  301

@@ -1,7 +1,7 @@
 ---
 // Every page except the homepage, laid out as the Squarespace site laid it out:
 // news list and posts, team bios, Our Team, the Defense Guide, the report page,
-// the centered Join Us pages, Mission & Values, and the Policy & Advocacy archive.
+// job postings (with Open Positions listed on Our Team), Mission & Values, and the Policy & Advocacy archive.
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { pagePicture, shareCardFor, shareCardImage } from "../lib/share";
@@ -21,6 +21,7 @@ import {
   sectionPages,
   shortDate,
   shortName,
+  SUBSCRIBE_URL,
   type Page,
 } from "../lib/site";
 
@@ -96,6 +97,8 @@ if (kind === "policy-list") {
 // Our Team: staff and board, resolved to their bio pages.
 const staff = (data.staff ?? []).map((url) => findPage(all, url)).filter((bio): bio is Page => Boolean(bio));
 const board = (data.board ?? []).map((url) => findPage(all, url)).filter((bio): bio is Page => Boolean(bio));
+// Our Team's Join Us section: every posting in content/join-us/, by title.
+const postings = kind === "our-team" ? sectionPages(all, "join-us").sort((a, b) => a.data.title.localeCompare(b.data.title)) : [];
 
 // Policy & Advocacy archive: the Topic filter's choices, most used first.
 const topicCounts = new Map<string, number>();
@@ -165,6 +168,14 @@ const shareImage = data.shareImage ?? (isSection(page) ? undefined : pagePicture
     <ul class="team-list" role="list">
       {board.map((bio) => <li><a href={pageUrl(bio)}>{shortName(bio.data.title)}</a></li>)}
     </ul>
+    <h2 id="join-us">Join Us</h2>
+    {postings.length > 0 ? (
+      <ul class="team-list" role="list">
+        {postings.map((posting) => <li><a href={pageUrl(posting)}>{posting.data.title}</a></li>)}
+      </ul>
+    ) : (
+      <p class="team-note">There are no open positions right now. <a href={SUBSCRIBE_URL} target="_blank" rel="noopener">Subscribe for email updates</a> to follow our work.</p>
+    )}
   </div>
 )}
 
@@ -181,6 +192,7 @@ const shareImage = data.shareImage ?? (isSection(page) ? undefined : pagePicture
   <div class="narrow posting">
     <h1 class="sr-only">{data.title}</h1>
     <Content />
+    <p class="posting-back"><a href="/our-team#join-us">&larr; Open positions</a></p>
   </div>
 )}
 

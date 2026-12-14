@@ -41,7 +41,8 @@ export const MENU: MenuItem[] = [
     ],
   },
   { name: "Subscribe", url: SUBSCRIBE_URL },
-  { name: "Join Us", url: "/join-us" },
+  // Open positions are a section of Our Team; each posting has its own page under /join-us/.
+  { name: "Join Us", url: "/our-team#join-us" },
   { name: "Donate", url: DONATE_URL },
 ];
 

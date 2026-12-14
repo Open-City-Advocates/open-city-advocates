@@ -56,7 +56,7 @@ Each Markdown file under `content/` is one page. The file's path is its address:
 | `content/news-updates/_index.md` | `/news-updates` (lists every post in the folder, newest first) |
 | `content/news-updates/<name>.md` | `/news-updates/<name>` (a post; needs `date`; `image` is its thumbnail on the News list, shown in a report-cover shape (556 × 720); wider images lose their sides; `imageFit: "whole"` fits the whole image in instead) |
 | `content/policy-advocacy/<name>.md` | `/policy-advocacy/<name>` (testimony; see an existing file for the fields) |
-| `content/join-us/<name>.md` | `/join-us/<name>` (a job posting) |
+| `content/join-us/<name>.md` | `/join-us/<name>` (a job posting; listed under Join Us at the bottom of Our Team, which says there are no open positions when the folder is empty. The menu's Join Us goes to `/our-team#join-us`. When a position closes, delete its file and redirect its address to `/our-team#join-us` in `static/_redirects`) |
 
 Front matter fields are checked at build time (`src/content.config.ts`): a
 misspelled field fails the build instead of being silently ignored.

@@ -102,7 +102,8 @@ for (const line of (existsSync(redirectsFile) ? readFileSync(redirectsFile, "utf
 
 for (const [from, to] of redirects) {
   if (builtFile(from)) fail(`_redirects: ${from} is also a built page, so the redirect would hide it`);
-  if (!builtFile(to)) fail(`_redirects: ${from} points at ${to}, which was not built`);
+  // A target may end in #section (Join Us goes to /our-team#join-us); the page is what must exist.
+  if (!builtFile(to.split("#")[0])) fail(`_redirects: ${from} points at ${to}, which was not built`);
 }
 
 for (const url of LIVE_URLS) {
