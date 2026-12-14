@@ -165,6 +165,8 @@ iframe { max-width: 100%; }
 .team-list li { margin: 0 0 17px; }
 .team-list a { color: var(--orange); }
 .team-note { margin: 0; }
+/* A light rule across both columns between Staff, Board, and Join Us */
+.team-rule { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--rule); margin: 8px 0; }
 .team-note a { color: var(--orange); }
 .team h2[id] { scroll-margin-top: 24px; }
 

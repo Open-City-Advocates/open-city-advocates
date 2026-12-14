@@ -164,10 +164,12 @@ const shareImage = data.shareImage ?? (isSection(page) ? undefined : pagePicture
         <li><a href={pageUrl(bio)}>{bio.data.title}{bio.data.role && <> | <em>{bio.data.role}</em></>}</a></li>
       ))}
     </ul>
+    <hr class="team-rule" />
     <h2 id="board-of-directors">Board of Directors</h2>
     <ul class="team-list" role="list">
       {board.map((bio) => <li><a href={pageUrl(bio)}>{shortName(bio.data.title)}</a></li>)}
     </ul>
+    <hr class="team-rule" />
     <h2 id="join-us">Join Us</h2>
     {postings.length > 0 ? (
       <ul class="team-list" role="list">

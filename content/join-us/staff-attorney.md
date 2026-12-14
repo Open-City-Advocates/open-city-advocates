@@ -3,9 +3,7 @@ title: "Staff Attorney"
 description: "Open City Advocates is hiring a Staff Attorney to provide post-commitment juvenile defense for youth committed to DYRS in Washington, DC."
 ---
 
-## Now Hiring: Staff Attorney
-
-### Post-Commitment Juvenile Defense
+## Staff Attorney – Post-Commitment Juvenile Defense
 
 [Download this posting (PDF)](/docs/staff-attorney-job-posting.pdf)
 
